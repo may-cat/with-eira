@@ -412,17 +412,14 @@ h1 i {
   box-shadow: 0 2px 14px #0003;
   border-radius: 50%;
 }
-
-.made-ardor{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(7px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:.28em;padding:4px 8px;line-height:1!important;letter-spacing:.012em!important;border-radius:6px;border:1px solid #fff2;background:#10131a99;color:#e3e1d8d6!important;font:normal 11px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;text-decoration:none!important;pointer-events:auto!important;touch-action:manipulation;z-index:2147483645;backdrop-filter:blur(8px);transition:background .2s,color .2s;white-space:nowrap}
-.made-ardor strong{color:inherit;font:inherit;font-weight:600;letter-spacing:.015em}
-.made-ardor:hover,.made-ardor:focus-visible{color:white!important;background:#222839}
-@media(max-width:650px),(max-height:550px){.made-ardor{font-size:10px!important;right:max(6px,env(safe-area-inset-right));bottom:max(4px,env(safe-area-inset-bottom));padding:3px 6px}}
+#guide,#restart{bottom:max(4%,var(--mark-clear))}
+#line{bottom:max(11.6%,calc(var(--mark-clear) + 52px))}
+@media (max-aspect-ratio:4/5){#line{bottom:max(15%,calc(var(--mark-clear) + 60px))}}
 a.collection-home {position:fixed;top:max(14px,env(safe-area-inset-top));left:max(19px,env(safe-area-inset-left));z-index:102;pointer-events:auto;font:500 13px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.015em;text-decoration:none;color:#fff4dc;display:flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid #fff3;border-radius:20px;background:#13182188;backdrop-filter:blur(8px);transition:background .15s}
 a.collection-home:hover,a.collection-home:focus-visible {background:#151928}
 a.collection-home svg {width:14px;height:12px;fill:none;stroke:currentColor;stroke-width:1.55}
 @media (max-height:590px) and (orientation:landscape){a.collection-home{right:12px;top:7px;left:auto;font-size:11px}}
-@media (max-height:480px) and (orientation:landscape){#follow{bottom:27px!important}#action{bottom:76px}}
-</style>
+</style><link rel="stylesheet" href="../media/badge.css?v=4">
 <meta name="theme-color" content="#10141e"><link rel="icon" href="../mark.svg" type="image/svg+xml"></head>
 <body>
 <canvas id="world" aria-label="The Far Side of Morning. WASD to walk, Space to follow Eira. Drag to look around."></canvas>

@@ -3,45 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>With Eira · Browser Games</title>
-  <meta name="description" content="Got three minutes? Join Eira for a quick browser adventure. Chase impossible horizons, explore a haunted opera house and ride the strings of a piano. Play in your browser.">
+  <title>3-minute adventures · Browser games</title>
+  <meta name="description" content="Explore impossible spaces, escape a haunted opera house or ride the strings of a grand piano. Five games to play in your browser.">
   <meta name="theme-color" content="#101322">
-  <meta property="og:title" content="With Eira">
-  <meta property="og:description" content="Got three minutes? Come along. Things get wonderfully strange. Five games, one companion, right in your browser.">
+  <meta property="og:title" content="3-minute adventures">
+  <meta property="og:description" content="Five games to play in your browser. Explore impossible spaces, escape a haunted opera house or ride the strings of a grand piano.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://may-cat.github.io/with-eira/">
-  <meta property="og:image" content="https://may-cat.github.io/with-eira/art/welcome.jpg">
+  <meta property="og:image" content="https://may-cat.github.io/with-eira/art/night.jpg">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="preload" href="art/welcome.webp" as="image">
   <link rel="preload" href="media/font-1724047c89.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="media/badge.css">
-  <link rel="stylesheet" href="gallery.css?v=3">
-  <script defer src="gallery.js?v=3"></script>
+  <link rel="stylesheet" href="media/badge.css?v=4">
+  <link rel="stylesheet" href="gallery.css?v=4">
+  <script defer src="gallery.js?v=4"></script>
 </head>
 <body>
-  <main>
-    <header class="hero">
-      <img class="illustration" src="art/welcome.webp" alt="Eira at a round window looking out on an impossible shore" width="1880" height="940" fetchpriority="high">
-      <div class="stars" aria-hidden="true"></div>
-      <div class="wrap">
-        <div class="invitation">
-          <div class="eyebrow"><svg class="star" viewBox="0 0 56 56" fill="none" aria-hidden="true"><circle cx="28" cy="28" r="18"/><ellipse cx="28" cy="28" rx="26" ry="9.5" transform="rotate(-27 28 28)"/><path d="M28 0C30 24 31 26 49 28 31 30 30 32 28 56 26 32 25 30 7 28 25 26 26 24 28 0Z" fill="currentColor" stroke="none"/><circle cx="44.6" cy="14" r="2.3" fill="currentColor"/></svg> 3-minute adventures</div>
-          <h1>With <em>Eira</em></h1>
-          <p>Come along. Things get wonderfully strange.</p>
-          <div class="actions">
-            <a class="browse" href="#games">Pick a game <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M10 2v15M4 11l6 6 6-6"/></svg></a>
-            <button type="button" id="surprise" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" rx="4" width="17" height="17" transform="rotate(-12 12 12)"/><path stroke-width="3.1" d="M7.6 9h.01M12 12h.01M16.4 15h.01"/></svg>Surprise me</button>
-          </div>
-        </div>
-      </div>
+  <main id="games">
+    <header class="masthead">
+      <h1><svg class="star" viewBox="0 0 56 56" fill="none" aria-hidden="true"><circle cx="28" cy="28" r="18"/><ellipse cx="28" cy="28" rx="26" ry="9.5" transform="rotate(-27 28 28)"/><path d="M28 0C30 24 31 26 49 28 31 30 30 32 28 56 26 32 25 30 7 28 25 26 26 24 28 0Z" fill="currentColor" stroke="none"/><circle cx="44.6" cy="14" r="2.3" fill="currentColor"/></svg>3-minute <em>adventures</em></h1>
+      <button type="button" id="surprise" aria-label="Surprise me" title="Play a random game" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" rx="4" width="17" height="17" transform="rotate(-12 12 12)"/><path stroke-width="3.1" d="M7.6 9h.01M12 12h.01M16.4 15h.01"/></svg><span>Surprise me</span></button>
     </header>
-    <section class="wrap catalogue" id="games" aria-labelledby="choose">
-      <h2 id="choose">Featured games</h2>
+    <section aria-label="Featured games">
       <div class="headliners"><a class="game night" href="./night/" aria-labelledby="genre-night name-night" aria-describedby="desc-night time-night">
     <div class="still"><img src="art/night.webp" width="850" height="515" alt="A tiny phone booth opening onto a deep, vaulted hall" loading="eager"></div>
     <div class="details">
       <span class="kind" id="genre-night"><svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21 11 4h3l9 17H2l3-5h10L11 9l2-4m-2 4-5 9m2-2 6-10M9 16l3-5m6 10-6-10"/></svg>Non-Euclidean Adventure</span>
-      <h3 id="name-night">A Night for Two</h3>
+      <h2 id="name-night">A Night for Two</h2>
       <p id="desc-night">Fall upwards, walk a triangle with three right angles and step into a fourth dimension.</p>
       <div class="meta"><span class="duration" id="time-night"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>4–8 min</span><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4.2 2.4a.9.9 0 0 1 1.38-.75l8.4 5.57a.94.94 0 0 1 0 1.56l-8.4 5.57a.9.9 0 0 1-1.38-.75z"/></svg>Play</span></div>
     </div>
@@ -49,7 +36,7 @@
     <div class="still"><img src="art/horror.webp" width="850" height="515" alt="Pale masks turning towards a pool of light in the dark" loading="eager"><span class="listen" title="Best with headphones" aria-label="Best with headphones"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 16v-6a8 8 0 0 1 16 0v6M3 12h4v7H5a2 2 0 0 1-2-2zM19 12h-4v7h2a2 2 0 0 0 2-2z"/></svg></span></div>
     <div class="details">
       <span class="kind" id="genre-horror"><svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c5 0 7 3 10 3s5-3 10-3l-1 8c0 3-3 5-6 3l-3-2-3 2c-3 2-6 0-6-3z"/><path d="M5 10c2 0 4 1 4 3-2 0-3-1-4-3Zm14 0c-2 0-4 1-4 3 2 0 3-1 4-3Z"/></svg>Atmospheric Horror</span>
-      <h3 id="name-horror">Don’t Applaud</h3>
+      <h2 id="name-horror">Don’t Applaud</h2>
       <p id="desc-horror">Clap to light your way through a dark opera house. Something in the audience can hear you.</p>
       <div class="meta"><span class="duration" id="time-horror"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>4–8 min</span><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4.2 2.4a.9.9 0 0 1 1.38-.75l8.4 5.57a.94.94 0 0 1 0 1.56l-8.4 5.57a.9.9 0 0 1-1.38-.75z"/></svg>Play</span></div>
     </div>
@@ -57,19 +44,18 @@
     <div class="still"><img src="art/piano.webp" width="850" height="515" alt="Giant hammers in the golden interior of a piano" loading="eager"><span class="listen" title="Best with headphones" aria-label="Best with headphones"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 16v-6a8 8 0 0 1 16 0v6M3 12h4v7H5a2 2 0 0 1-2-2zM19 12h-4v7h2a2 2 0 0 0 2-2z"/></svg></span></div>
     <div class="details">
       <span class="kind" id="genre-piano"><svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V6L21 3v12M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.4" transform="rotate(-20 6 18)"/><ellipse cx="18" cy="15.7" rx="3" ry="2.4" transform="rotate(-20 18 15.7)"/></svg>Musical Adventure</span>
-      <h3 id="name-piano">A Score for a Giant</h3>
+      <h2 id="name-piano">A Score for a Giant</h2>
       <p id="desc-piano">Ride the strings and dodge the hammers inside a grand piano as a giant plays Grieg.</p>
       <div class="meta"><span class="duration" id="time-piano"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>3–6 min</span><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4.2 2.4a.9.9 0 0 1 1.38-.75l8.4 5.57a.94.94 0 0 1 0 1.56l-8.4 5.57a.9.9 0 0 1-1.38-.75z"/></svg>Play</span></div>
     </div>
   </a></div>
     </section>
-    <section class="wrap catalogue more" aria-labelledby="more">
-      <h2 id="more">More to discover</h2>
+    <section class="more" aria-label="More games">
       <div class="games"><a class="game pier" href="./pier/" aria-labelledby="genre-pier name-pier" aria-describedby="desc-pier time-pier">
     <div class="still"><img src="art/pier.webp" width="850" height="515" alt="Eira walking down a pier that twists over the bay" loading="lazy"></div>
     <div class="details">
       <span class="kind" id="genre-pier">Shifting Gravity</span>
-      <h3 id="name-pier">The Far Side of Morning</h3>
+      <h2 id="name-pier">The Far Side of Morning</h2>
       <p id="desc-pier">Gravity shifts on a sunrise ferry ride. Walk beneath the pier with the sea above your head.</p>
       <div class="meta"><span class="duration" id="time-pier"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>2–4 min</span><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4.2 2.4a.9.9 0 0 1 1.38-.75l8.4 5.57a.94.94 0 0 1 0 1.56l-8.4 5.57a.9.9 0 0 1-1.38-.75z"/></svg>Play</span></div>
     </div>
@@ -77,14 +63,14 @@
     <div class="still"><img src="art/encore.webp" width="850" height="515" alt="The last tram stop on a miniature stage with velvet curtains" loading="lazy"></div>
     <div class="details">
       <span class="kind" id="genre-encore">Time Loops</span>
-      <h3 id="name-encore">Encore</h3>
+      <h2 id="name-encore">Encore</h2>
       <p id="desc-encore">Put on a play in three time loops. Each time you return, your past self is already on stage.</p>
       <div class="meta"><span class="duration" id="time-encore"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>1–2 min</span><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4.2 2.4a.9.9 0 0 1 1.38-.75l8.4 5.57a.94.94 0 0 1 0 1.56l-8.4 5.57a.9.9 0 0 1-1.38-.75z"/></svg>Play</span></div>
     </div>
   </a></div>
     </section>
   </main>
-  <footer class="wrap"><span><svg class="star" viewBox="0 0 56 56" fill="none" aria-hidden="true"><circle cx="28" cy="28" r="18"/><ellipse cx="28" cy="28" rx="26" ry="9.5" transform="rotate(-27 28 28)"/><path d="M28 0C30 24 31 26 49 28 31 30 30 32 28 56 26 32 25 30 7 28 25 26 26 24 28 0Z" fill="currentColor" stroke="none"/><circle cx="44.6" cy="14" r="2.3" fill="currentColor"/></svg> With Eira</span><p>Play on a keyboard or touchscreen in a WebGL 2 browser.</p></footer>
+  <footer class="wrap">Keyboard or touchscreen · WebGL 2</footer>
   <a class="made-ardor" href="https://ardor.cloud" target="_blank" rel="noopener noreferrer">made with <strong>ardor.cloud</strong></a>
 </body>
 </html>

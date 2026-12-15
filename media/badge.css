@@ -1,5 +1,37 @@
-
-.made-ardor{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(7px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:.28em;padding:4px 8px;line-height:1!important;letter-spacing:.012em!important;border-radius:6px;border:1px solid #fff2;background:#10131a99;color:#e3e1d8d6!important;font:normal 11px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;text-decoration:none!important;pointer-events:auto!important;touch-action:manipulation;z-index:2147483645;backdrop-filter:blur(8px);transition:background .2s,color .2s;white-space:nowrap}
-.made-ardor strong{color:inherit;font:inherit;font-weight:600;letter-spacing:.015em}
-.made-ardor:hover,.made-ardor:focus-visible{color:white!important;background:#222839}
-@media(max-width:650px),(max-height:550px){.made-ardor{font-size:10px!important;right:max(6px,env(safe-area-inset-right));bottom:max(4px,env(safe-area-inset-bottom));padding:3px 6px}}
+:root {
+  --mark-bottom: max(7px, env(safe-area-inset-bottom));
+  --mark-right: max(10px, env(safe-area-inset-right));
+  --mark-clear: calc(var(--mark-bottom) + 52px);
+}
+.made-ardor {
+  position: fixed;
+  z-index: 2147483645;
+  right: var(--mark-right);
+  bottom: var(--mark-bottom);
+  display: inline-flex;
+  align-items: center;
+  gap: .28em;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 2px solid #fff2;
+  background: #10131a99;
+  color: #e3e1d8d6;
+  font: normal 22px/1.1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: .012em;
+  white-space: nowrap;
+  text-decoration: none;
+  pointer-events: auto;
+  touch-action: manipulation;
+  backdrop-filter: blur(8px);
+  transition: background .2s, color .2s;
+}
+.made-ardor strong {color:inherit;font:inherit;font-weight:600;letter-spacing:.015em}
+.made-ardor:hover, .made-ardor:focus-visible {color:white;background:#222839}
+@media (max-width:650px), (max-height:550px) {
+  :root {
+    --mark-bottom: max(4px, env(safe-area-inset-bottom));
+    --mark-right: max(6px, env(safe-area-inset-right));
+    --mark-clear: calc(var(--mark-bottom) + 46px);
+  }
+  .made-ardor {font-size:20px;padding:6px 12px}
+}
