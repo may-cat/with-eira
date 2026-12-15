@@ -8,7 +8,7 @@ for(let i=0;i<105;i++){
   stars.append(star)
 }
 const surprise=document.querySelector('#surprise')
-const choices=document.querySelectorAll('.game:not(.light)')
+const choices=document.querySelectorAll('a.game')
 surprise.hidden=false
 surprise.addEventListener('click',()=>{
   location.assign(choices[Math.floor(Math.random()*choices.length)].href)
