@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Don’t Applaud · The Opera Cathedral</title>
+<style>@font-face {
+  font-family: Title;
+  src: url('../media/font-1724047c89.ttf');
+}
+@font-face {
+  font-family: Title;
+  src: url('../media/font-14efb94436.ttf');
+  font-style: italic;
+}
+@font-face {
+  font-family: Body;
+  src: url('../media/font-68ed4be49e.ttf');
+}
+* {
+  box-sizing: border-box;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] {
+  display: none !important;
+}
+:root {
+  color: #f7ecd9;
+  background: #08070b;
+  font:
+    15px Body,
+    sans-serif;
+  --gold: #e5bf81;
+  --pad: clamp(18px, 3.8vw, 56px);
+}
+body,
+#home,
+#world,
+#shade,
+#stopped,
+#hud,
+#loss,
+#final {
+  margin: 0;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  background: radial-gradient(ellipse at 70% 40%, #4a1623, #100c15 68%);
+}
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 22px;
+  height: 22px;
+  vertical-align: middle;
+}
+button {
+  color: inherit;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  pointer-events: auto;
+  transition:
+    background 0.22s,
+    color 0.22s,
+    opacity 0.28s;
+}
+button:focus-visible {
+  outline: 2px solid #fff2cc;
+  outline-offset: 3px;
+}
+#shade,
+#hud {
+  pointer-events: none;
+}
+#world {
+  opacity: 0;
+  transition: opacity 1s;
+  cursor: grab;
+}
+#world:active {
+  cursor: grabbing;
+}
+.ready #world {
+  opacity: 1;
+}
+#shade {
+  background:
+    radial-gradient(ellipse at 50% 44%, transparent 35%, #07021032 61%, #04020be6 100%),
+    linear-gradient(transparent 62%, #02030a77);
+  box-shadow: inset 0 0 110px #00000063;
+}
+#home {
+  background:
+    linear-gradient(90deg, #05040dfc 0%, #080611e8 18%, #050511aa 32%, transparent 58%),
+    linear-gradient(0deg, #02020882, transparent 36%);
+  display: flex;
+  align-items: center;
+  padding: 0 7.6vw;
+  transition: opacity 0.85s;
+}
+.intro {
+  position: relative;
+  max-width: 49vw;
+  text-shadow: 0 3px 22px #080510;
+}
+.brand,
+.phones,
+#objective,
+nav,
+#buttons,
+button {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  font-size: clamp(10px, 1vw, 14px);
+  color: var(--gold);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  gap: 14px;
+}
+.brand svg {
+  height: auto;
+  width: clamp(38px, 4.2vw, 66px);
+  margin-right: 3px;
+  stroke-width: 1.26;
+}
+.brand span {
+  width: 26px;
+  height: 1px;
+  background: #d9af766e;
+}
+h1,
+h2,
+p {
+  font-weight: 500;
+  margin: 0;
+}
+h1 {
+  font:
+    500 clamp(54px, min(10vw, 15vh), 176px) / 0.79 Title,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 0.32em 0 0.36em -0.026em;
+}
+h1 i {
+  font-size: 0.96em;
+  color: #ffdea3;
+}
+.intro p {
+  font:
+    500 clamp(19px, min(2.12vw, 3.54vh), 32px) / 1.16 Title,
+    serif;
+  max-width: min(36vw, 17em);
+  color: #e2d9d3;
+  text-wrap: pretty;
+  margin: 0 0 1.65em;
+}
+.primary,
+#load {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: clamp(48px, 7.5vh, 68px);
+  padding: 0 1.9em;
+  gap: 2.5em;
+}
+.primary {
+  border-radius: 3px;
+  background: linear-gradient(112deg, #f8dda6, #dba770);
+  color: #2c160e;
+  font-size: clamp(14px, 1.25vw, 19px);
+  box-shadow:
+    0 0 46px #f291421f,
+    inset 0 0 0 1px #ffedc877;
+}
+.primary:hover {
+  background: #ffdf9e;
+}
+.primary svg {
+  width: 48px;
+  height: auto;
+}
+.phones {
+  color: #b4aab0;
+  font-size: clamp(11px, 0.94vw, 14px);
+  margin-top: 20px;
+  gap: 10px;
+}
+.phones svg {
+  width: 18px;
+}
+#load {
+  padding: 0;
+  color: var(--gold);
+}
+nav {
+  position: absolute;
+  top: calc(18px + env(safe-area-inset-top));
+  right: var(--pad);
+  gap: 10px;
+}
+nav button {
+  background: #09091491;
+  justify-content: center;
+  border: 1px solid #d5c9b644;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+nav button:hover,
+#buttons button:hover {
+  background: #392824dc;
+}
+#objective {
+  position: absolute;
+  left: var(--pad);
+  top: calc(30px + env(safe-area-inset-top));
+  gap: 13px;
+  font-size: clamp(12px, 1.04vw, 16px);
+  text-shadow:
+    0 1px 5px #000,
+    0 1px 8px #000;
+  max-width: calc(100% - 166px);
+}
+#gem {
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  border: 1px solid var(--gold);
+  box-shadow: 0 0 9px #f6a15a44;
+}
+#gem.joined {
+  background: var(--gold);
+}
+#buttons {
+  position: absolute;
+  gap: 12px;
+  bottom: calc(25px + env(safe-area-inset-bottom));
+  right: var(--pad);
+}
+#buttons button {
+  background: #0d0a11b8;
+  border: 1px solid #dbc3a054;
+  border-radius: 4px;
+  padding: 0 17px;
+  gap: 12px;
+  height: 48px;
+  font-size: clamp(13px, 1vw, 16px);
+  position: relative;
+  justify-content: center;
+  overflow: hidden;
+}
+#buttons #action {
+  background: #2b1d1bde;
+  border-color: #ffc075a6;
+  color: #ffdfaf;
+}
+kbd {
+  font: 12px Body;
+  min-width: 24px;
+  padding: 3px 6px;
+  border: 1px solid #e4d7c959;
+  border-radius: 3px;
+  color: #ffe7bd;
+}
+.touch kbd {
+  display: none;
+}
+#move {
+  position: absolute;
+  left: var(--pad);
+  bottom: calc(40px + env(safe-area-inset-bottom));
+  font-size: 12px;
+  white-space: pre-line;
+  text-shadow: 0 2px 6px #000;
+  color: #d9d3ce;
+  transition: opacity 0.6s;
+}
+#speech {
+  position: absolute;
+  bottom: max(15vh, 100px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(730px, 89vw);
+  text-align: center;
+  text-wrap: balance;
+  font:
+    500 clamp(23px, 2.4vw, 36px) / 1.1 Title,
+    serif;
+  text-shadow:
+    0 1px 4px #000,
+    0 2px 10px #000,
+    0 2px 14px #000;
+  transition: opacity 0.24s;
+}
+#speech small {
+  display: block;
+  color: #ffce87;
+  font: 11px Body;
+  letter-spacing: 0.23em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+#contact {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 1px 4px #000);
+}
+#contact span,
+#contact b {
+  background: #fff1c8;
+  height: 23px;
+  width: 2px;
+  box-shadow: 0 0 12px #ffa545;
+  border-radius: 2px;
+  transform: rotate(18deg);
+  transition: opacity 0.09s;
+}
+#contact b {
+  height: 2px;
+  width: 28px;
+  position: absolute;
+  transform: rotate(5deg);
+}
+.way {
+  position: absolute;
+  top: 44%;
+  font-size: 13px;
+  color: #ffdfab;
+  text-shadow: 0 2px 6px #000;
+}
+#stick {
+  position: fixed;
+  width: 104px;
+  height: 104px;
+  border: 1px solid #fff5dd59;
+  border-radius: 50%;
+  background: #0003;
+}
+#stick span {
+  position: absolute;
+  inset: 34px;
+  background: #f8d7a299;
+  border-radius: 50%;
+}
+#stopped,
+#loss,
+#final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #060710db;
+  backdrop-filter: blur(8px);
+}
+#loss {
+  font: italic 500 clamp(38px, 6vw, 80px) Title;
+  background: #110508f7;
+}
+#final {
+  background: linear-gradient(0deg, #08060bd9, transparent);
+  backdrop-filter: none;
+  justify-content: flex-end;
+  padding-bottom: 9vh;
+}
+h2 {
+  font: italic clamp(54px, 8vw, 100px) / 1 Title;
+  margin: 0.25em 0;
+}
+#controls {
+  white-space: pre-line;
+  font-size: clamp(13px, 1.2vw, 18px);
+  line-height: 1.9;
+  margin: 6px 6vw 28px;
+  color: #e3dedc;
+}
+.fresh {
+  color: var(--gold);
+  padding: 12px 24px;
+  margin-top: 8px;
+}
+.fresh:hover {
+  color: white;
+}
+@media (max-aspect-ratio: 94/100) {
+  #home {
+    padding: 0 7vw max(6vh, 28px);
+    align-items: flex-end;
+    background: linear-gradient(0deg, #07050dfc 0%, #070510d9 35%, #05051244 58%, transparent 75%);
+  }
+  .intro {
+    max-width: 90vw;
+  }
+  h1 {
+    font-size: min(17vw, 10vh);
+    line-height: 0.81;
+    margin: 0.28em 0 0.34em;
+  }
+  .intro p {
+    max-width: 80vw;
+    margin-bottom: 1.12em;
+    font-size: min(5.2vw, 2.63vh);
+  }
+  .phones {
+    margin-top: 10px;
+  }
+  .brand {
+    font-size: 10px;
+    gap: 10px;
+  }
+  #buttons {
+    gap: 7px;
+    right: 4vw;
+  }
+  #buttons button {
+    padding: 0 12px;
+  }
+  #move {
+    bottom: calc(87px + env(safe-area-inset-bottom));
+    font-size: 11px;
+  }
+  #speech {
+    bottom: max(18vh, 130px);
+  }
+}
+@media (max-width: 900px) {
+  #move {
+    bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-height: 520px) {
+  h1 {
+    font-size: 15vh;
+    margin: 0.18em 0 0.3em;
+  }
+  .brand svg {
+    width: 31px;
+  }
+  .intro p {
+    font-size: 4.7vh;
+    margin-bottom: 1em;
+    max-width: 39vw;
+  }
+  .phones {
+    font-size: 10px;
+    margin-top: 6px;
+  }
+  .primary,
+  #load {
+    min-height: 39px;
+  }
+  #speech {
+    bottom: 84px;
+    font-size: 21px;
+  }
+  #buttons {
+    bottom: 13px;
+  }
+  #move {
+    bottom: 64px;
+    font-size: 10px;
+  }
+  #controls {
+    font-size: 12px;
+    line-height: 1.48;
+    margin-bottom: 15px;
+  }
+}
+.way {
+  transform: translateX(-50%);
+  padding: 5px 11px;
+  background: linear-gradient(90deg, transparent, #0b0608e6 12%, #0b0608e6 88%, transparent);
+  color: #ffdda0;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.way.in-view:after {
+  content: '';
+  position: absolute;
+  top: calc(100% + 4px);
+  left: calc(50% - 4px);
+  width: 7px;
+  height: 7px;
+  border: 1px solid #ffdc8c;
+  box-shadow: 0 0 7px #feac3b;
+  transform: rotate(45deg);
+}
+#dread {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 58%, #8d070254 80%, #a00c06);
+  opacity: 0;
+}
+#hunt {
+  --diam: clamp(54px, 4.7vw, 80px);
+  --light: #ffc179;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: clamp(13px, 1vw, 21px);
+  top: calc(18px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(90deg, transparent 0%, #120c11ed 12%, #120c11eb 82%, transparent);
+  padding: 12px 54px;
+  color: var(--light);
+  text-shadow: 0 2px 6px #000;
+  animation: warn 0.31s ease-out;
+}
+@keyframes warn {
+  from {
+    transform: translateX(-50%) scale(1.13);
+    opacity: 0.5;
+  }
+}
+#hunt:after,
+#hunt:before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor 34%, currentColor 70%, transparent);
+  opacity: 0.68;
+}
+#hunt:before {
+  top: 0;
+}
+#hunt:not([hidden]) ~ #objective {
+  max-width: calc(46vw - 245px);
+}
+#hunt:not([hidden]) ~ #act {
+  top: max(18%, 124px);
+}
+#bearing {
+  min-width: 145px;
+  max-width: 210px;
+}
+#direction {
+  font: clamp(13px, 1.08vw, 19px) Body;
+  text-transform: uppercase;
+  letter-spacing: 0.115em;
+}
+#range {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 2.28em;
+  justify-content: center;
+  white-space: nowrap;
+  font: clamp(44px, 3.8vw, 68px) / 1 Body;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.043em;
+  color: #fff6e9;
+}
+#range small {
+  font-size: 0.51em;
+  color: var(--light);
+}
+#pursuit {
+  font: italic 500 clamp(20px, 1.67vw, 30px) / 1 Title;
+  color: #fff4ea;
+  margin-top: 4px;
+  text-wrap: balance;
+}
+#dial {
+  position: relative;
+  width: var(--diam);
+  height: var(--diam);
+  flex: none;
+  border-radius: 50%;
+  border: 1.6px solid currentColor;
+  box-shadow: 0 0 11px #050409;
+  background: radial-gradient(circle, #161018 36%, #2d151c 37%, #160c12 47%, #080510 65%, #281319);
+}
+#dial:after {
+  content: '';
+  position: absolute;
+  inset: 38%;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+  transform: scale(var(--kick));
+}
+#dial:before {
+  content: '';
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(currentColor 0deg 1.8deg, transparent 2deg 15deg);
+  mask: radial-gradient(circle, transparent 54%, #000 55%);
+  opacity: 0.62;
+}
+#needle {
+  position: absolute;
+  inset: -12%;
+}
+#needle:before {
+  content: '';
+  position: absolute;
+  left: 34%;
+  top: -1%;
+  width: 32%;
+  height: 28%;
+  clip-path: polygon(50% 0, 100% 100%, 50% 75%, 0 100%);
+  background: currentColor;
+}
+#hunt.diverted {
+  --light: #76f6fb;
+}
+#hunt.urgent {
+  --light: #ff9e84;
+  background: linear-gradient(90deg, transparent, #570f15f7 14%, #560913ef 81%, transparent);
+  filter: drop-shadow(0 0 calc(9px + 9px * var(--throb)) #bf241979);
+}
+#hunt.urgent #dial {
+  box-shadow: 0 0 17px #ff5632a1;
+}
+#hunt.urgent #range {
+  color: #fff;
+  transform: scale(calc(1.055 + 0.035 * var(--throb)));
+}
+@media (max-width: 1000px) {
+  #hunt {
+    top: calc(68px + env(safe-area-inset-top));
+    padding: 10px 24px;
+    --diam: 46px;
+    gap: 14px;
+  }
+  #hunt:not([hidden]) ~ #objective {
+    max-width: calc(100% - 155px);
+  }
+  #hunt:not([hidden]) ~ #act {
+    top: calc(153px + env(safe-area-inset-top));
+  }
+  #range {
+    font-size: 38px;
+  }
+  #bearing {
+    min-width: 122px;
+    max-width: 168px;
+  }
+  #direction {
+    font-size: 12px;
+  }
+}
+@media (max-width: 460px) {
+  #hunt {
+    width: 98vw;
+    justify-content: center;
+    --diam: 44px;
+    gap: 12px;
+    padding: 10px 14px;
+  }
+  #range {
+    font-size: clamp(30px, 9vw, 40px);
+    gap: 4px;
+  }
+  #direction {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+  #bearing {
+    min-width: 119px;
+    max-width: 39vw;
+  }
+}
+@media (max-height: 570px) and (min-width: 640px) {
+  #hunt {
+    top: 6px;
+    --diam: 36px;
+    padding: 8px 18px;
+    gap: 10px;
+  }
+  #range {
+    font-size: 31px;
+  }
+  #bearing {
+    min-width: 100px;
+    max-width: 127px;
+  }
+  #direction {
+    font-size: 10px;
+  }
+  #pursuit {
+    font-size: 16px;
+  }
+  #hunt:not([hidden]) ~ #objective {
+    max-width: calc(46vw - 153px);
+    top: 13px;
+    font-size: 11px;
+    gap: 8px;
+  }
+  #hunt:not([hidden]) ~ #act {
+    top: 82px;
+  }
+}
+#clap:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: var(--ready);
+  background: #8fd3de;
+}
+#clap.risk {
+  color: #ff9579;
+  border-color: #f87a64;
+}
+#clap.risk:after {
+  background: #ff8266;
+}
+#whisper {
+  position: absolute;
+  bottom: 30%;
+  width: 100%;
+  text-align: center;
+  letter-spacing: 0.07em;
+  color: #b5eff5;
+  text-shadow:
+    0 1px 7px #000,
+    0 2px 6px #000;
+  font: italic 500 clamp(20px, 2.1vw, 30px) Title;
+}
+#speech.ghost small {
+  color: #a7d4da;
+}
+#speech.ghost {
+  color: #cde9ef;
+  font-style: italic;
+}
+#buttons #action.key-action {
+  background: #ffdfaa;
+  color: #30160f;
+  border-color: #ffc06d;
+  box-shadow: 0 0 32px #ff983634;
+}
+#action.key-action kbd {
+  color: #30160f;
+  border-color: #6f4635;
+}
+#loss {
+  font: 15px Body;
+  background: radial-gradient(ellipse at center, #1d090bd9, #0d0104f7);
+}
+#loss .brand {
+  color: #e29070;
+}
+#loss p {
+  line-height: 1.55;
+  max-width: 90vw;
+  color: #e8cdbb;
+  margin: 0 0 28px;
+}
+#loss .primary {
+  pointer-events: auto;
+}
+@media (max-width: 700px) {
+  #whisper {
+    bottom: max(28vh, 199px);
+  }
+  #pursuit {
+    font-size: 18px;
+  }
+  #objective {
+    top: calc(16px + env(safe-area-inset-top));
+    max-width: calc(100% - 132px);
+    line-height: 1.5;
+  }
+  #loss p {
+    font-size: 14px;
+  }
+  #loss h2 {
+    font-size: clamp(35px, 10.5vw, 56px);
+  }
+  .way {
+    font-size: 12px;
+  }
+  #buttons button {
+    max-width: 90vw;
+  }
+}
+#continue {
+  margin-top: 12px;
+  padding: 7px 0;
+  color: #ffddac;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  gap: 12px;
+}
+#continue:after {
+  content: '→';
+  font-size: 20px;
+}
+#continue:hover,
+#linger:hover {
+  color: white;
+}
+#curtain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: #05040a;
+  opacity: 0;
+  z-index: 2;
+}
+#act {
+  position: absolute;
+  top: 17%;
+  width: 100%;
+  text-align: center;
+  letter-spacing: 0.065em;
+  font: italic 500 clamp(26px, 4.2vw, 58px) Title;
+  color: #ffe4b2;
+  text-shadow:
+    0 2px 6px black,
+    0 1px 18px black;
+  z-index: 3;
+}
+#final {
+  background: linear-gradient(0deg, #18101bfa, #25162d66 52%, transparent);
+  padding-bottom: 4vh;
+}
+#final span {
+  font-size: 13px;
+  letter-spacing: 0.13em;
+  margin-bottom: 12px;
+}
+#final button {
+  padding: 10px 24px;
+  margin: 0;
+}
+#linger {
+  border: 1px solid #ffdeb794;
+  color: #ffe6bc;
+  background: #140e1f6b;
+  border-radius: 4px;
+}
+#reason {
+  max-width: min(420px, 85vw);
+}
+@media (max-height: 620px) {
+  #continue {
+    margin: 0;
+    padding: 4px 0;
+    font-size: 12px;
+  }
+  #act {
+    top: 26%;
+  }
+  .phones {
+    margin-top: 3px;
+  }
+}
+@media (max-height: 570px) {
+  #whisper {
+    bottom: 42%;
+  }
+  #stopped {
+    overflow-y: auto;
+    justify-content: safe center;
+    padding-block: 12px;
+  }
+  #controls {
+    font-size: 11px;
+    line-height: 1.28;
+    margin-bottom: 8px;
+  }
+}
+#checkpoint {
+  font-size: 13px;
+  color: #d3efe9;
+  margin: 4px 0;
+  padding: 6px 0;
+}
+#act {
+  pointer-events: none;
+  font-size: clamp(20px, 3vw, 40px);
+}
+#action {
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+@media (max-width: 700px) {
+  #act {
+    top: 14%;
+    font-size: 21px;
+  }
+}
+
+.made-ardor{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(7px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:.28em;padding:4px 8px;line-height:1!important;letter-spacing:.012em!important;border-radius:6px;border:1px solid #fff2;background:#10131a99;color:#e3e1d8d6!important;font:normal 11px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;text-decoration:none!important;pointer-events:auto!important;touch-action:manipulation;z-index:2147483645;backdrop-filter:blur(8px);transition:background .2s,color .2s;white-space:nowrap}
+.made-ardor strong{color:inherit;font:inherit;font-weight:600;letter-spacing:.015em}
+.made-ardor:hover,.made-ardor:focus-visible{color:white!important;background:#222839}
+@media(max-width:650px),(max-height:550px){.made-ardor{font-size:10px!important;right:max(6px,env(safe-area-inset-right));bottom:max(4px,env(safe-area-inset-bottom));padding:3px 6px}}
+@media(max-width:700px){.phones{max-width:84vw;font-size:10px}#home p{max-width:87vw}}
+a.collection-home {position:fixed;top:max(14px,env(safe-area-inset-top));left:max(19px,env(safe-area-inset-left));z-index:102;pointer-events:auto;font:500 13px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.015em;text-decoration:none;color:#fff4dc;display:flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid #fff3;border-radius:20px;background:#13182188;backdrop-filter:blur(8px);transition:background .15s}
+a.collection-home:hover,a.collection-home:focus-visible {background:#151928}
+a.collection-home svg {width:14px;height:12px;fill:none;stroke:currentColor;stroke-width:1.55}
+@media (max-height:590px) and (orientation:landscape){a.collection-home{right:12px;top:7px;left:auto;font-size:11px}}
+@media (max-height:480px) and (orientation:landscape){#follow{bottom:27px!important}#action{bottom:76px}}
+</style>
+<meta name="theme-color" content="#10141e"><link rel="icon" href="../mark.svg" type="image/svg+xml"></head>
+<body>
+<canvas id="world" aria-label="Don’t Applaud. WASD to move, drag to look around, E for hand and door, Space to clap."></canvas>
+<div id="shade"></div><div id="curtain"></div>
+<section id="home"><a class="collection-home" href="../#games"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M7 1L2 6l5 5M2 6h13"/></svg>All games</a>
+<div class="intro">
+ <div class="brand"><svg viewBox="0 0 58 48" aria-hidden="true"><path d="M1 22h12M45 22h12M29 0v9m0 29v10M11 5l6 7m24 0 6-7M3 13l9 4m34 0 9-4M7 34l6-3m32 0 6 3"/><path d="M14 8Q29 19 44 8Q44 35 29 41Q14 35 14 8Z M19 20l7 3q-6 4-7-3m20 0-7 3q6 4 7-3 M26 33q3-4 6 0"/></svg>Eira <span></span> The Opera Cathedral</div>
+ <h1>Don’t<br><i>Applaud</i></h1>
+ <p>It repeats every sound it hears. Clap to light up the hall. It’ll rush to where you clapped. Move away fast!</p>
+ <div id="load">Raising the curtain…</div>
+ <button class="primary" id="start" hidden>Enter the hall <svg viewBox="0 0 54 20"><path d="M0 10h52M43 2l9 8-9 8"/></svg></button>
+ <button id="continue" hidden>Beyond the door</button> <button id="checkpoint" hidden></button>
+ <div class="phones"><svg viewBox="0 0 24 24"><path d="M2 14v-2a10 10 0 0 1 20 0v2M2 14q0-2 2-2h3v9H5q-3 0-3-3zM22 14q0-2-2-2h-3v9h2q3 0 3-3z"/></svg>Headphones recommended · Flashing lights and sudden sounds</div>
+</div>
+</section>
+<div id="hud" hidden>
+<nav><button id="sound" aria-label="Sound"></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="2.5"/></svg></button></nav>
+<div id="dread"></div>
+<div id="hunt" hidden>
+ <div id="dial"><i id="needle"></i></div>
+ <div id="range"><span id="distance"></span><small>m</small></div>
+ <div id="bearing"><span id="direction"></span><div id="pursuit"></div></div>
+</div>
+<div id="whisper" hidden></div>
+<div id="objective"><span id="gem"></span><span id="guide"></span></div>
+<div id="way" class="way" hidden></div><div id="other" class="way" hidden></div><div id="act" hidden></div>
+<div id="contact" hidden><span></span><span></span><b></b></div>
+<div id="speech"><small id="source"></small><span id="words"></span></div>
+<div id="move"></div>
+<div id="buttons">
+<button id="action" hidden><kbd>E</kbd><span></span></button>
+<button id="clap"><kbd>Space</kbd><span>Clap</span></button>
+</div>
+<div id="stick" hidden><span></span></div>
+<section id="loss" hidden>
+<div class="brand" id="failed-act"></div>
+<h2>It caught us</h2>
+<p id="reason"></p>
+<button class="primary" id="retry">Start over</button>
+</section>
+<div id="final" hidden><div class="brand">The End</div><h2>Don’t Applaud</h2><span>With Eira</span><button id="linger">Stay by the water</button><button class="fresh">Play from the start</button></div>
+</div>
+<section id="stopped" hidden><a class="collection-home" href="../#games"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M7 1L2 6l5 5M2 6h13"/></svg>All games</a>
+ <div class="brand">Don’t Applaud</div>
+ <h2>Pause</h2><p id="controls"></p>
+ <button class="primary" id="resume">Resume</button>
+ <button class="fresh">Start over</button>
+</section>
+<script type="text/plain" id="licenses"># Asset and library licenses
+
+## Three.js
+
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+## Armchair
+
+Modern Arm Chair 01, Vibrant Nordic / Poly Haven. CC0-1.0.
+https://polyhaven.com/a/modern_arm_chair_01
+
+Upholstery: Rough Linen, Rico Cilliers / colormass / Poly Haven. CC0-1.0.
+https://polyhaven.com/a/rough_linen
+
+License: https://polyhaven.com/license
+
+The downloaded chair was normalized to a floor at zero, reupholstered with the CC0 linen material and fitted locally to Eira.
+
+## Eira
+
+User-approved Hunyuan character, user-downloaded AFK and Meshy motion sources, and private Mixamo study. Source downloads remain in the local animation laboratory. This application does not publish an animation asset pack.
+
+## Hands in 0.11.2
+
+Rain Rig (CC) Blender Foundation | studio.blender.org
+https://studio.blender.org/characters/rain/v3/
+Creative Commons Attribution 4.0: https://creativecommons.org/licenses/by/4.0/
+
+Hands extracted from Rain v3.3, resized and recoloured, attached to Eira with their anatomical topology and deformation weights. Forearms continue under Eira's original cuffs. The original character appearance and body animation data are retained. The source archive and preparation tools are preserved in the local `eira-film-pencil` project.
+
+The player's and singer's hands in Don’t Applaud reuse the same Rain geometry. The left hand is sampled at two finger poses, recoloured, mirrored and fitted to the characters' sleeves. The production uses locally generated dialogue with Eira's own synthetic video-note voice. The reference audio is not distributed.
+
+## Additional movements in 0.9
+
+Arm Stretching, Looking Around (Idle Stand Looking Around), Sitting Laughing:
+Adobe Mixamo, downloaded through the authenticated official website on 2026-12-10.
+Only retargeted movement is embedded in Eira; no default Mixamo character is included.
+Official usage guidance: https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html
+The service permits royalty-free use in personal and commercial projects.
+
+
+## Music
+
+J.S. Bach, WTC I, Prelude BWV 846, bars 1–11, Bach-Gesellschaft XIV (Kroll, Breitkopf & Härtel 1866, IMSLP 02206). Digital piano performance rendered for this game.
+
+Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</script><a class="made-ardor" href="https://ardor.cloud" target="_blank" rel="noopener noreferrer">made with <strong>ardor.cloud</strong></a><script src="../media/eira-53ec2310f6.js" defer></script><script src="../media/horror-6bd0c5dd38.js" defer></script><script src="./game.js" defer></script></body></html>

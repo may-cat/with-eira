@@ -1,0 +1,1490 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Encore · The Last Tram to the Sea</title>
+    <style>
+      @font-face {
+  font-family: Title;
+  src: url('../media/font-1724047c89.ttf');
+}
+@font-face {
+  font-family: Title;
+  font-style: italic;
+  src: url('../media/font-14efb94436.ttf');
+}
+@font-face {
+  font-family: Body;
+  src: url('../media/font-68ed4be49e.ttf');
+}
+* {
+  box-sizing: border-box;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] {
+  display: none !important;
+}
+:root {
+  color: #fff3dc;
+  background: #0b0c1a;
+  font:
+    15px Body,
+    sans-serif;
+  --gold: #ffda90;
+  --ink: #221323;
+}
+body,
+#home,
+#world,
+#shade,
+#hud,
+#veil,
+#stopped {
+  margin: 0;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+#icons {
+  position: fixed;
+  width: 0;
+  height: 0;
+}
+svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+button {
+  color: inherit;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  border: 0;
+  transition: filter 0.2s;
+}
+button:hover {
+  filter: brightness(1.13);
+}
+button:focus-visible {
+  outline: 2px solid #fff3a7;
+  outline-offset: 4px;
+}
+#world {
+  cursor: grab;
+}
+#world:active {
+  cursor: grabbing;
+}
+#shade,
+#hud,
+#veil {
+  pointer-events: none;
+}
+#shade {
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 42%, #06011d4f 91%, #070214ad),
+    linear-gradient(#07051882, transparent 23%, transparent 66%, #080318af);
+}
+#home {
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, #09081bf7, #0b0a1ee0 22%, #100c245c 49%, transparent 65%),
+    linear-gradient(0deg, #060718a8, transparent 33%);
+}
+.intro {
+  margin: 0 0 2vh 8vw;
+  text-shadow: 0 3px 22px #09071b88;
+}
+.brand,
+#eyebrow,
+.foot,
+#credits {
+  font: 12px Body;
+  color: var(--gold);
+  letter-spacing: 0.23em;
+  text-transform: uppercase;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+.brand svg {
+  height: 32px;
+  width: 62px;
+  stroke-width: 1.3;
+}
+h1,
+h2,
+.name,
+p,
+#line {
+  font: normal min(13.9vw, 22vh)/0.94 Title;
+  margin: 0;
+  letter-spacing: -0.043em;
+}
+h1 {
+  margin: 4.7vh 0 1.65vh -0.036em;
+}
+i {
+  color: var(--gold);
+}
+.name {
+  font-size: clamp(23px, min(3vw, 4.7vh), 48px);
+  letter-spacing: -0.025em;
+  font-style: italic;
+  color: #ffdea6;
+}
+p {
+  font: clamp(14px, min(1.39vw, 2.4vh), 22px)/1.58 Body;
+  letter-spacing: 0;
+  margin: 5.3vh 0;
+  color: #e4dae1;
+}
+.primary,
+#load,
+.secondary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 56px;
+  padding: 0 28px;
+  width: max-content;
+  font: 16px Body;
+}
+.primary {
+  gap: 31px;
+  color: var(--ink);
+  background: linear-gradient(117deg, #ffe6b4, #f6be69);
+  border-radius: 4px;
+  box-shadow: 0 3px 26px #e593352b;
+}
+.primary span {
+  padding-left: 22px;
+  border-left: 1px dashed #38220d66;
+  display: flex;
+  align-items: center;
+  height: 70%;
+  font-size: 21px;
+}
+.primary svg {
+  width: 25px;
+  height: 25px;
+}
+.secondary {
+  border-radius: 4px;
+  background: #100b1fd9;
+  border: 1px solid #ffe6ac73;
+  color: #ffe7bd;
+}
+#load {
+  padding: 0;
+  color: var(--gold);
+  animation: flicker 1.2s ease-in-out infinite alternate;
+}
+@keyframes flicker {
+  to {
+    opacity: 0.52;
+  }
+}
+.foot {
+  position: absolute;
+  bottom: 5vh;
+  left: 8vw;
+  font-size: 10px;
+  letter-spacing: 0.19em;
+  color: #e1cfc7;
+}
+.foot b {
+  font-size: 14px;
+  color: var(--gold);
+}
+#hud {
+  text-shadow:
+    0 2px 6px #05061c,
+    0 1px 14px #000b;
+}
+#status,
+nav {
+  position: absolute;
+  top: max(env(safe-area-inset-top), 4vh);
+}
+#status {
+  left: 3.3vw;
+}
+#eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.21em;
+}
+#task {
+  display: block;
+  font: normal clamp(23px, 2.41vw, 38px)/1.2 Title;
+  margin: 5px 0 11px;
+}
+#track {
+  height: 2px;
+  background: #fff2cf45;
+  width: 100%;
+  min-width: 174px;
+  position: relative;
+}
+#track i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  position: absolute;
+  top: -3px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 7px currentColor;
+}
+#fill {
+  height: 2px;
+  background: var(--gold);
+  box-shadow: 0 0 6px #ffc188a8;
+}
+nav {
+  right: 3.3vw;
+  display: flex;
+  gap: 9px;
+}
+nav button,
+.target,
+#action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #0e0a1cb0;
+  border: 1px solid #ffdfa464;
+  border-radius: 33px;
+  height: 43px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+nav button {
+  width: 43px;
+}
+nav button:hover,
+.target:hover {
+  background: #302034eb;
+}
+.target {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  height: 37px;
+  width: max-content;
+  color: #ffe3a3;
+  border-color: #ffd073bd;
+  padding: 0 16px 0 13px;
+  font-size: 13px;
+  box-shadow: 0 0 20px #ffc15f33;
+}
+.target:after {
+  content: '';
+  position: absolute;
+  bottom: -13px;
+  left: calc(50% - 4px);
+  height: 7px;
+  width: 7px;
+  transform: rotate(45deg);
+  background: var(--gold);
+  box-shadow: 0 0 10px #ffbc58;
+}
+.target.near {
+  border-color: #fff1b7;
+}
+.target svg {
+  width: 18px;
+  height: 18px;
+}
+.target.near,
+#action {
+  color: var(--ink);
+  background: #ffdf9d;
+}
+#action {
+  position: absolute;
+  bottom: 5%;
+  right: 3.3%;
+  font-size: 14px;
+  padding: 0 22px;
+  height: 46px;
+}
+#guide {
+  position: absolute;
+  left: 3.3%;
+  bottom: 6%;
+  font-size: 13px;
+  color: #ffefd6;
+  max-width: 63vw;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+#line {
+  position: absolute;
+  left: 50%;
+  bottom: 15%;
+  width: min(80%, 850px);
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: clamp(23px, 2.41vw, 36px);
+  line-height: 1.11;
+  text-wrap: balance;
+  letter-spacing: -0.012em;
+  color: #fff4de;
+  text-shadow:
+    0 2px 3px #010519,
+    0 1px 9px #06010c,
+    0 2px 18px #010109,
+    0 3px 26px #020111;
+}
+#line:not(:empty):before {
+  content: attr(data-who);
+  display: block;
+  text-transform: uppercase;
+  color: #ffd88e;
+  font: 11px Body;
+  letter-spacing: 0.26em;
+  margin-bottom: 5px;
+}
+#veil {
+  background: #090515;
+  opacity: 0;
+}
+#stopped {
+  background: #070419c9;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+}
+h2 {
+  font-size: clamp(36px, 5vw, 81px);
+  margin: 2vh 0;
+}
+#controls {
+  white-space: pre-line;
+  font: 16px/1.94 Body;
+  margin: 3.6vh auto;
+  width: 91%;
+}
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+#credits {
+  position: absolute;
+  bottom: 5%;
+  display: block;
+  letter-spacing: 0.04em;
+  font: 11px/1.6 Body;
+  text-transform: none;
+  color: #c0b4b1;
+  width: 90%;
+}
+#back {
+  position: absolute;
+  bottom: 4%;
+  left: 4%;
+  height: 44px;
+  font-size: 14px;
+}
+#finish {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  padding: 11vh 0 6vh;
+  background: linear-gradient(transparent, #070419d9 41%, #070419f2);
+}
+#finish .brand {
+  justify-content: center;
+}
+#finish h2 {
+  margin-bottom: 4vh;
+}
+#stick {
+  width: 104px;
+  height: 104px;
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid #fffa;
+  pointer-events: none;
+  background: #0002;
+}
+#stick span {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  left: 29px;
+  top: 29px;
+  background: #fffc;
+}
+@media (max-width: 850px), (pointer: coarse) {
+  #guide {
+    font-size: 11px;
+    max-width: 46%;
+  }
+  #action {
+    padding: 0 15px;
+    font-size: 13px;
+  }
+  .target {
+    height: 39px;
+    font-size: 12px;
+    padding: 0 12px;
+  }
+  nav {
+    gap: 6px;
+  }
+  nav button {
+    width: 39px;
+    height: 39px;
+  }
+  .buttons > * {
+    height: 46px;
+    padding: 0 17px;
+    font-size: 14px;
+  }
+}
+@media (max-aspect-ratio: 0.86) {
+  #home {
+    align-items: flex-end;
+    background: linear-gradient(0deg, #070718fa 8%, #0a0a23db 26%, #0b092255 50%, transparent 69%);
+  }
+  .intro {
+    margin: 0 0 10vh 7vw;
+  }
+  .brand {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    gap: 10px;
+  }
+  .brand svg {
+    width: 43px;
+  }
+  .foot {
+    font-size: 9px;
+    bottom: 4.55vh;
+    left: 7vw;
+    gap: 9px;
+    letter-spacing: 0.15em;
+  }
+  h1 {
+    font-size: clamp(70px, 22vw, 14vh);
+    margin: 1vh 0;
+  }
+  .name {
+    font-size: clamp(22px, 6.5vw, 36px);
+  }
+  p {
+    font-size: 14px;
+    margin: 2.7vh 0 3.7vh;
+  }
+  #status {
+    top: calc(3.2vh + 47px);
+    left: 5vw;
+  }
+  #task {
+    font-size: 24px;
+  }
+  nav {
+    top: 3%;
+    right: 4%;
+  }
+  #eyebrow {
+    font-size: 10px;
+  }
+  #guide {
+    bottom: 4%;
+    left: 5%;
+  }
+  #action {
+    bottom: 3.6%;
+    right: 4%;
+  }
+  #line {
+    bottom: 15%;
+    width: 92%;
+  }
+  #controls {
+    font-size: 14px;
+  }
+  #finish .buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 92%;
+    margin: auto;
+    gap: 7px;
+  }
+  #stopped .buttons {
+    flex-direction: column;
+  }
+  #finish .buttons > * {
+    width: 100%;
+    padding: 0 6px;
+    font-size: 13px;
+    gap: 13px;
+  }
+  #stopped .buttons > * {
+    width: 216px;
+  }
+  #finish {
+    padding-bottom: 5vh;
+  }
+}
+@media (max-height: 530px) {
+  .intro {
+    margin-left: 6vw;
+  }
+  h1 {
+    font-size: 18vh;
+    margin: 2.4vh 0;
+  }
+  .name {
+    font-size: 5.2vh;
+  }
+  .foot {
+    font-size: 8px;
+    left: 6vw;
+    bottom: 3%;
+  }
+  p {
+    margin: 3.5vh 0;
+    font-size: 13px;
+  }
+  .brand {
+    font-size: 10px;
+  }
+  .brand svg {
+    height: 22px;
+  }
+  #track {
+    min-width: 120px;
+  }
+  #task {
+    font-size: 19px;
+    margin: 3px 0 6px;
+  }
+  .primary,
+  #load,
+  .secondary {
+    height: 42px;
+    font-size: 14px;
+  }
+  #eyebrow {
+    font-size: 9px;
+  }
+  #line {
+    font-size: 20px;
+    bottom: 17%;
+  }
+  #guide {
+    bottom: 4%;
+  }
+  #action {
+    bottom: 3%;
+    height: 38px;
+  }
+  #credits {
+    font-size: 10px;
+    bottom: 2%;
+  }
+  #controls {
+    font-size: 13px;
+    margin: 2vh 0;
+  }
+}
+#clock {
+  margin-top: 11px;
+  font-size: 12px;
+  letter-spacing: 0.025em;
+  color: #ffe8b5;
+}
+#window {
+  position: absolute;
+  top: -3px;
+  height: 8px;
+  background: #67ecc19c;
+  border-left: 1px solid #8dffe4;
+  border-right: 1px solid #8dffe4;
+}
+#fill {
+  position: relative;
+}
+.target.wait,
+#action.wait {
+  background: #21182aec;
+  color: #ebc49b;
+  border: 1px solid #e8ba8578;
+}
+.target.timely {
+  color: #0d2021;
+  background: #96ffda;
+  box-shadow: 0 0 25px #5effb488;
+}
+.target.zone {
+  background: #161528de;
+  border-color: #94f9da;
+  color: #bcffe9;
+  min-height: 40px;
+}
+.target.zone:after {
+  background: #9dfdde;
+}
+#review {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 11vh 0 7vh;
+  background: linear-gradient(transparent, #090818f2 39%, #0b081b);
+  text-align: center;
+}
+#review .brand {
+  justify-content: center;
+}
+#review h2,
+#finish h2 {
+  font-size: clamp(35px, 5.3vw, 72px);
+  line-height: 1;
+  margin: 1.5vh 0;
+}
+#review p,
+#postscript {
+  max-width: min(91%, 670px);
+  font: 15px/1.53 Body;
+  margin: 1.5vh auto 3vh;
+  color: #fce8cf;
+  text-wrap: balance;
+}
+#review button {
+  pointer-events: auto;
+}
+@media (max-width: 680px) {
+  #review p,
+  #postscript {
+    font-size: 13px;
+    max-width: 90%;
+  }
+  #review .buttons {
+    gap: 7px;
+  }
+  #review .buttons button {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  #task {
+    font-size: clamp(19px, 5.65vw, 25px);
+  }
+  #guide {
+    max-width: 51%;
+  }
+  #clock {
+    font-size: 11px;
+  }
+}
+@media (max-height: 500px) {
+  #review p,
+  #postscript {
+    font-size: 12px;
+    margin: 6px auto 10px;
+  }
+  #review h2,
+  #finish h2 {
+    font-size: 28px;
+  }
+  #clock {
+    font-size: 10px;
+    margin-top: 8px;
+  }
+  #line {
+    font-size: 17px;
+  }
+  #controls {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+/* One place to look for the next move. Scene labels use the same verbs. */
+#help {
+  font: 23px Title;
+  color: var(--gold);
+}
+#status {
+  min-width: min(290px, 49vw);
+}
+#playtitle {
+  display: block;
+  font: normal clamp(21px, 2.4vw, 36px)/1.12 Title;
+  margin: 7px 0 11px;
+}
+#steps {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  gap: 14px;
+  margin: 9px 0 13px;
+  color: #dfd7d2c2;
+}
+#steps span + span:before {
+  content: '›';
+  margin-right: 14px;
+  color: #dbbf93bb;
+}
+#steps .passed {
+  color: #92edd7;
+}
+#steps .active {
+  color: #ffdc94;
+}
+#clock {
+  margin-top: 9px;
+  color: #fff4db;
+  font-size: 13px;
+}
+#instruction {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 51px 3.4% max(3.2vh, 17px);
+  gap: 18px;
+  background: linear-gradient(transparent 0%, #090718b8 32%, #090617f2 100%);
+}
+#task {
+  font: normal clamp(26px, 2.65vw, 42px)/1.03 Title;
+  letter-spacing: -0.02em;
+  color: #ffe4ad;
+  margin: 0 0 6px;
+}
+#guide {
+  position: static;
+  font-size: clamp(14px, 1.08vw, 17px);
+  max-width: unset;
+  line-height: 1.32;
+  color: #fff6e8;
+  text-wrap: pretty;
+}
+#words {
+  max-width: min(68%, 860px);
+}
+#action {
+  position: static;
+  min-width: 180px;
+  padding: 0 24px;
+  min-height: 50px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  gap: 14px;
+}
+#action:not([data-key='']):before {
+  content: attr(data-key);
+  padding: 3px 7px;
+  font: 12px Body;
+  border: 1px solid #4027196b;
+  border-radius: 4px;
+}
+#state {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  height: 48px;
+  color: #ffdea4;
+  font: 15px Body;
+  padding: 0 19px;
+}
+#state span {
+  width: 26px;
+  height: 26px;
+  border-radius: 100%;
+  background: conic-gradient(currentColor var(--arc), #ffe3bd40 0deg);
+  mask: radial-gradient(circle, transparent 50%, black 55%);
+  -webkit-mask: radial-gradient(circle, transparent 50%, black 55%);
+}
+#state b {
+  font-weight: normal;
+}
+[data-mode='walking'] #state span {
+  background: conic-gradient(transparent, currentColor);
+  animation: spin 1.55s linear infinite;
+}
+[data-mode='done'] #state span {
+  background: currentColor;
+}
+[data-mode='done'] #state,
+[data-mode='done'] #task,
+[data-mode='now'] #task {
+  color: #a1ffda;
+}
+[data-mode='error'] #task {
+  color: #ffb598;
+}
+[data-mode='now'] #action {
+  background: #96ffda;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+#you {
+  position: absolute;
+  background: var(--gold);
+  color: #28151e;
+  text-shadow: none;
+  font-size: 12px;
+  padding: 4px 11px;
+  border-radius: 30px;
+  transform: translate(1px, -50%);
+  box-shadow: 0 0 12px #fbab503b;
+}
+#you:after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  top: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.live #line {
+  bottom: max(17%, 120px);
+  font-size: clamp(21px, 2.1vw, 32px);
+  max-width: 68vw;
+}
+.idle #line {
+  max-width: min(68vw, 730px);
+  font-size: clamp(20px, 1.96vw, 29px);
+}
+#plan {
+  display: grid;
+  gap: 13px;
+  font: 15px/1.53 Body;
+  width: min(87vw, 650px);
+  padding: 0 0 0 30px;
+  margin: 2.4vh auto 1vh;
+  text-align: left;
+  color: #e3ddde;
+}
+#plan li {
+  padding-left: 6px;
+}
+#plan li::marker {
+  font: 20px Title;
+}
+#plan li.current {
+  color: var(--gold);
+}
+#plan:not([hidden]) + #controls {
+  font: 13px/1.6 Body;
+  color: #c5c1cb;
+  margin: 2vh 0 4vh;
+}
+#stopped {
+  background: #090518df;
+}
+.target.moving {
+  background: #140e23c9;
+  color: #eedab9;
+  border-color: #ffc97873;
+  box-shadow: none;
+}
+@media (max-width: 850px) {
+  #action {
+    min-width: 0;
+    padding: 0 13px;
+    font-size: 13px;
+    gap: 7px;
+    min-height: 44px;
+  }
+  #steps {
+    font-size: 12px;
+    gap: 9px;
+  }
+  #steps span + span:before {
+    margin-right: 9px;
+  }
+  #guide,
+  #clock {
+    font-size: 12px;
+  }
+  #state {
+    padding: 0 8px;
+    gap: 7px;
+  }
+}
+@media (max-aspect-ratio: 0.86) {
+  #status {
+    min-width: 70vw;
+  }
+  #instruction {
+    display: block;
+    padding: 28px 5vw max(3vh, env(safe-area-inset-bottom), 16px);
+    text-align: left;
+    background: linear-gradient(transparent, #090618bd 40%, #090617);
+  }
+  #task {
+    font-size: clamp(21px, 6.35vw, 27px);
+    margin-bottom: 5px;
+  }
+  #words {
+    max-width: none;
+    min-height: 80px;
+  }
+  #guide {
+    font-size: 13px;
+  }
+  #action {
+    width: 100%;
+    height: 44px;
+    margin-top: 8px;
+    font-size: 14px;
+  }
+  #state {
+    height: 44px;
+    margin-top: 8px;
+    justify-content: flex-start;
+    padding: 0;
+  }
+  #state span {
+    height: 21px;
+    width: 21px;
+  }
+  .live #line,
+  .idle #line {
+    bottom: max(21%, 168px);
+    font-size: clamp(18px, 4.75vw, 24px);
+    max-width: 93vw;
+  }
+  .live #line:not(:empty):before {
+    font-size: 9px;
+    margin-bottom: 4px;
+  }
+  #plan {
+    font-size: 14px;
+    max-width: 90vw;
+    line-height: 1.38;
+    gap: 11px;
+  }
+  #plan:not([hidden]) + #controls {
+    font-size: 12px;
+  }
+  #stopped .buttons {
+    gap: 7px;
+  }
+  #credits {
+    font-size: 10px;
+    bottom: 2%;
+  }
+}
+@media (max-height: 705px) and (max-aspect-ratio: 0.86) {
+  .live #line,
+  .idle #line {
+    bottom: 141px;
+    font-size: 17px;
+  }
+  #words {
+    min-height: 64px;
+  }
+  #guide {
+    font-size: 12px;
+  }
+  #task {
+    font-size: 20px;
+  }
+  #action,
+  #state {
+    margin-top: 5px;
+    min-height: 40px;
+    height: 40px;
+  }
+  #instruction {
+    padding-bottom: 10px;
+  }
+  #steps {
+    margin: 4px 0 8px;
+  }
+  #plan {
+    font-size: 13px;
+    gap: 6px;
+    margin: 1vh 0;
+  }
+  #credits {
+    display: none;
+  }
+}
+@media (max-height: 530px) and (min-aspect-ratio: 0.86) {
+  #instruction {
+    padding: 25px 3.2vw 9px;
+  }
+  #task {
+    font-size: 20px;
+    margin-bottom: 2px;
+  }
+  #steps,
+  #guide,
+  #clock {
+    font-size: 11px;
+  }
+  #steps {
+    margin: 4px 0 6px;
+  }
+  .live #line,
+  .idle #line {
+    bottom: 19%;
+    font-size: 16px;
+  }
+  .live #line:not(:empty):before {
+    display: none;
+  }
+  #action,
+  #state {
+    height: 38px;
+    min-height: 38px;
+  }
+  #plan {
+    font-size: 12px;
+    max-width: 92vw;
+    line-height: 1.24;
+    margin: 1vh auto;
+    gap: 4px;
+  }
+  #plan li::marker {
+    font-size: 13px;
+  }
+  #credits {
+    display: none;
+  }
+  #stopped h2 {
+    font-size: 28px;
+    margin: 1vh 0;
+  }
+  #plan:not([hidden]) + #controls {
+    font-size: 11px;
+    margin: 1.2vh 0 2vh;
+  }
+}
+
+    
+.made-ardor{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(7px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:.28em;padding:4px 8px;line-height:1!important;letter-spacing:.012em!important;border-radius:6px;border:1px solid #fff2;background:#10131a99;color:#e3e1d8d6!important;font:normal 11px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;text-decoration:none!important;pointer-events:auto!important;touch-action:manipulation;z-index:2147483645;backdrop-filter:blur(8px);transition:background .2s,color .2s;white-space:nowrap}
+.made-ardor strong{color:inherit;font:inherit;font-weight:600;letter-spacing:.015em}
+.made-ardor:hover,.made-ardor:focus-visible{color:white!important;background:#222839}
+@media(max-width:650px),(max-height:550px){.made-ardor{font-size:10px!important;right:max(6px,env(safe-area-inset-right));bottom:max(4px,env(safe-area-inset-bottom));padding:3px 6px}}
+a.collection-home {position:fixed;top:max(14px,env(safe-area-inset-top));left:max(19px,env(safe-area-inset-left));z-index:102;pointer-events:auto;font:500 13px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.015em;text-decoration:none;color:#fff4dc;display:flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid #fff3;border-radius:20px;background:#13182188;backdrop-filter:blur(8px);transition:background .15s}
+a.collection-home:hover,a.collection-home:focus-visible {background:#151928}
+a.collection-home svg {width:14px;height:12px;fill:none;stroke:currentColor;stroke-width:1.55}
+@media (max-height:590px) and (orientation:landscape){a.collection-home{right:12px;top:7px;left:auto;font-size:11px}}
+@media (max-height:480px) and (orientation:landscape){#follow{bottom:27px!important}#action{bottom:76px}}
+</style>
+  <meta name="theme-color" content="#10141e"><link rel="icon" href="../mark.svg" type="image/svg+xml"></head>
+  <body>
+    <svg id="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+          <path d="M20 14A9 9 0 1 1 10 3a8 8 0 0 0 10 11Z" />
+          <path d="M17 2v7M14 5.5h6" />
+        </symbol>
+        <symbol id="i-beam" viewBox="0 0 24 24">
+          <path d="M3 9 12 3l5 8-9 6zM5 11 2 13l3 5 3-2M16 5l3-1 3 6-3 1M9 21h9M13 21v-6" />
+        </symbol>
+        <symbol id="i-tram" viewBox="0 0 24 24">
+          <path d="M3 17q2-1 2-5v-2a7 7 0 1 1 14 0v2q0 4 2 5ZM10 20q2 3 4 0M12 1v2" />
+        </symbol>
+        <symbol id="i-gate" viewBox="0 0 24 24"><path d="M2 12h19M15 6l6 6-6 6M4 20v-3m0-10V4" /></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="2.8" /></symbol>
+        <symbol id="i-again" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 .3 5" /></symbol>
+        <symbol id="i-sound" viewBox="0 0 24 24">
+          <path d="M2 9h4l5-4v14l-5-4H2zM15 8q4 4 0 8M18 5q7 7 0 14" />
+        </symbol>
+        <symbol id="i-muted" viewBox="0 0 24 24">
+          <path d="M2 9h4l5-4v14l-5-4H2zM15 9l6 6M21 9l-6 6" />
+        </symbol>
+        <symbol id="i-view" viewBox="0 0 24 24">
+          <path d="M2 12q10-15 20 0-10 15-20 0Z" />
+          <circle cx="12" cy="12" r="3.5" />
+        </symbol>
+      </defs>
+    </svg>
+    <canvas id="world" aria-label="Stage. Use arrows or WASD to walk, Space or E to act."></canvas>
+    <div id="shade"></div>
+    <section id="home"><a class="collection-home" href="../#games"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M7 1L2 6l5 5M2 6h13"/></svg>All games</a>
+      <div class="intro">
+        <div class="brand">
+          <svg viewBox="0 0 64 34">
+            <path d="M1 17h20m22 0h20M32 1q0 15 9 16-9 1-9 16 0-15-9-16 9-1 9-16Z" /></svg
+          >Eira’s Theatre
+        </div>
+        <h1><i>Encore</i></h1>
+        <div class="name">The Last Tram to the Sea</div>
+        <p>
+          The station keeper is afraid to leave alone.<br />Help her take the first step.<br />Each take remembers your
+          movements.
+        </p>
+        <div id="load">Raising the curtain…</div>
+        <button class="primary" id="start" hidden>
+          Go backstage
+          <span
+            ><svg><use href="#i-gate" /></svg
+          ></span>
+        </button>
+      </div>
+      <div class="foot">A play in three loops <b>✦</b> 1–2 minutes</div>
+    </section>
+    <div id="hud" hidden>
+      <div id="status">
+        <span id="eyebrow"></span>
+        <div id="steps"><span></span><span></span><span></span></div>
+        <strong id="playtitle" hidden></strong>
+        <div id="track">
+          <div id="fill"></div>
+          <i></i><i></i><i></i>
+        </div>
+        <div id="clock"></div>
+      </div>
+      <nav>
+        <button id="help" aria-label="What to do" title="Take plan · H">?</button>
+        <button id="restart" title="Redo take · R" aria-label="Retry">
+          <svg><use href="#i-again" /></svg>
+        </button>
+        <button id="camera" title="Change view · C" aria-label="Change view">
+          <svg><use href="#i-view" /></svg>
+        </button>
+        <button id="sound" title="Sound · M" aria-label="Sound">
+          <svg><use href="#i-sound" /></svg>
+        </button>
+        <button id="pause" title="Pause · Esc" aria-label="Pause">
+          <svg><use href="#i-pause" /></svg>
+        </button>
+      </nav>
+      <div id="targets"></div>
+      <div id="line" aria-live="polite"></div>
+      <div id="you" hidden>You</div>
+      <div id="instruction" hidden>
+        <div id="words" aria-live="polite">
+          <strong id="task"></strong>
+          <div id="guide"></div>
+        </div>
+        <button id="action" hidden></button>
+        <div id="state" hidden><span></span><b></b></div>
+      </div>
+      <div id="stick" hidden><span></span></div>
+      <section id="review" hidden>
+        <div class="brand">Rehearsal</div>
+        <h2 id="miss"></h2>
+        <p id="advice"></p>
+        <div class="buttons">
+          <button id="retry" class="primary">Another take</button>
+          <button id="keep" class="secondary">Keep this take</button>
+        </div>
+      </section>
+      <button class="secondary" id="back" hidden>← To the stage</button>
+      <div id="finish" hidden>
+        <div class="brand" id="result">Curtain</div>
+        <h2 id="ending"></h2>
+        <p id="postscript"></p>
+        <div class="buttons">
+          <button id="neighbor" class="primary">To Eira <span>→</span></button
+          ><button id="again" class="secondary">Encore <span>↻</span></button
+          ><button id="change" class="secondary">Rewrite ending</button
+          ><button class="fresh secondary">Start over</button>
+        </div>
+      </div>
+    </div>
+    <div id="veil"></div>
+    <section id="stopped" hidden><a class="collection-home" href="../#games"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M7 1L2 6l5 5M2 6h13"/></svg>All games</a>
+      <div class="brand">Pause</div>
+      <h2 id="pauseTitle">Backstage</h2>
+      <ol id="plan">
+        <li></li>
+        <li></li>
+        <li></li>
+      </ol>
+      <p id="controls"></p>
+      <div class="buttons">
+        <button class="primary" id="resume">Resume</button>
+        <button id="previous" class="secondary">Back one take</button>
+        <button class="fresh secondary">Start over</button>
+      </div>
+      <div id="credits">
+        Erik Satie · Gymnopédie No. 1<br />Opening excerpt adapted from the E. Baudoux edition, Paris, c. 1896
+      </div>
+    </section>
+    <script type="text/plain" id="licenses"># Asset and library licenses
+
+## Three.js
+
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+## Armchair
+
+Modern Arm Chair 01, Vibrant Nordic / Poly Haven. CC0-1.0.
+https://polyhaven.com/a/modern_arm_chair_01
+
+Upholstery: Rough Linen, Rico Cilliers / colormass / Poly Haven. CC0-1.0.
+https://polyhaven.com/a/rough_linen
+
+License: https://polyhaven.com/license
+
+The downloaded chair was normalized to a floor at zero, reupholstered with the CC0 linen material and fitted locally to Eira.
+
+## Eira
+
+User-approved Hunyuan character, user-downloaded AFK and Meshy motion sources, and private Mixamo study. Source downloads remain in the local animation laboratory. This application does not publish an animation asset pack.
+
+## Hands in 0.11.2
+
+Rain Rig (CC) Blender Foundation | studio.blender.org
+https://studio.blender.org/characters/rain/v3/
+Creative Commons Attribution 4.0: https://creativecommons.org/licenses/by/4.0/
+
+Hands extracted from Rain v3.3, resized and recoloured, attached to Eira with their anatomical topology and deformation weights. Forearms continue under Eira's original cuffs. The original character appearance and body animation data are retained. The source archive and preparation tools are preserved in the local `eira-film-pencil` project.
+
+## Additional movements in 0.9
+
+Arm Stretching, Looking Around (Idle Stand Looking Around), Sitting Laughing:
+Adobe Mixamo, downloaded through the authenticated official website on 2026-12-10.
+Only retargeted movement is embedded in Eira; no default Mixamo character is included.
+Official usage guidance: https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html
+The service permits royalty-free use in personal and commercial projects.
+
+
+## Music
+
+Opening excerpt of Erik Satie’s Gymnopédie No. 1, adapted from the E. Baudoux edition, Paris, c. 1896. Piano sounds rendered with Web Audio.
+
+Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</script><a class="made-ardor" href="https://ardor.cloud" target="_blank" rel="noopener noreferrer">made with <strong>ardor.cloud</strong></a><script src="../media/eira-53ec2310f6.js" defer></script><script src="./game.js" defer></script></body></html>

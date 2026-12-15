@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Within Earshot of the Sea</title><style>@font-face {
+  font-family: CG;
+  src: url('../media/font-1724047c89.ttf');
+}
+@font-face {
+  font-family: CG;
+  font-style: italic;
+  src: url('../media/font-14efb94436.ttf');
+}
+@font-face {
+  font-family: Manrope;
+  src: url('../media/font-68ed4be49e.ttf');
+}
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] {
+  display: none !important;
+}
+:root {
+  color-scheme: dark;
+  --ivory: #fff6e3;
+  --glint: #ffda90;
+  --bg: #060e17;
+}
+body {
+  background: var(--bg);
+  color: var(--ivory);
+  margin: 0;
+  overflow: hidden;
+  font:
+    16px/1.53 Manrope,
+    Arial,
+    sans-serif;
+  touch-action: none;
+}
+#canvas,
+#film,
+#intro,
+#black,
+#exit,
+#pause {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#canvas {
+  touch-action: none;
+}
+#film {
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 42%, #04101b42 84%, #050b1577),
+    linear-gradient(transparent 72%, #02091452);
+  box-shadow: inset 0 0 60px #060f1933;
+}
+#intro {
+  background:
+    linear-gradient(90deg, rgba(3, 10, 19, 0.93), rgba(4, 11, 18, 0.66) 26%, transparent 62%),
+    linear-gradient(0deg, #02081284, transparent 30%);
+  transition: opacity 1.15s;
+}
+.title {
+  position: absolute;
+  left: 7.8vw;
+  top: 48.6%;
+  transform: translateY(-50%);
+}
+.eyebrow,
+#phones {
+  display: flex;
+  align-items: center;
+  color: var(--glint);
+  gap: 13px;
+  font-size: clamp(11px, 0.89vw, 17px);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  line-height: 1.55;
+}
+.eyebrow svg {
+  width: 53px;
+  stroke-width: 1.7;
+}
+h1,
+h2 {
+  font-weight: normal;
+  font-family: CG, Georgia, serif;
+  text-shadow: 0 6px 43px #03071187;
+}
+h1 {
+  font-size: min(6.6vw, 11.5vh);
+  letter-spacing: -0.043em;
+  line-height: 0.96;
+  margin: 0.32em 0 0.58em;
+}
+h1 em {
+  font-size: 1.29em;
+  letter-spacing: -0.04em;
+  color: #ffdd9e;
+}
+#phones {
+  position: absolute;
+  bottom: 6%;
+  left: 7.8vw;
+  color: #f7ecd9c4;
+  font-size: clamp(12px, 1vw, 18px);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  gap: 11px;
+}
+button {
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font: inherit;
+  transition:
+    background 0.22s,
+    color 0.22s,
+    transform 0.24s;
+  touch-action: none;
+}
+button:focus-visible {
+  outline: 2px solid #ffe7b0;
+  outline-offset: 3px;
+}
+button:hover {
+  color: var(--glint);
+}
+button svg,
+i svg {
+  vertical-align: middle;
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+#actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: clamp(255px, 20.4vw, 370px);
+  visibility: hidden;
+}
+.ready #actions {
+  visibility: visible;
+}
+#loading {
+  position: absolute;
+  bottom: 6%;
+  font-size: 15px;
+  color: #ffedd5b3;
+}
+.ready #loading {
+  display: none;
+}
+.main,
+#short {
+  border-radius: 34px;
+  padding: 0 25px;
+  min-height: clamp(51px, 4.1vw, 72px);
+  font-size: clamp(15px, 1.14vw, 23px);
+}
+#actions button {
+  justify-content: flex-start;
+}
+button span {
+  font-size: 0.84em;
+  opacity: 0.72;
+  margin-left: auto;
+}
+.main {
+  color: #291b12;
+  background: linear-gradient(120deg, #ffdfa4, #ebb46c);
+  box-shadow:
+    0 4px 27px #e6a45725,
+    inset 0 1px 0 #fff0cfcc;
+}
+.main:hover {
+  color: #201407;
+  background: #ffe1ad;
+  transform: translateY(-2px);
+}
+#short {
+  margin-top: 7px;
+  min-height: 46px;
+  color: #fcf0dc;
+  font-size: clamp(14px, 1.02vw, 20px);
+}
+#short:hover {
+  background: #ffffff14;
+}
+#black {
+  background: #071019;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.55s;
+  z-index: 11;
+}
+nav {
+  display: flex;
+  position: fixed;
+  top: max(20px, 3.8vh);
+  right: max(18px, 2.4vw);
+  gap: 8px;
+  z-index: 5;
+}
+nav button {
+  background: #07141e59;
+  border: 1px solid #ffedc832;
+  border-radius: 50%;
+  width: 43px;
+  height: 43px;
+  backdrop-filter: blur(8px);
+}
+nav button:hover {
+  background: #0b152674;
+  border-color: #ffdf9099;
+}
+#pause,
+#exit {
+  display: grid;
+  place-items: center;
+  background: #000912a8;
+  backdrop-filter: blur(10px);
+  z-index: 8;
+}
+.paper {
+  width: min(92vw, 527px);
+  max-height: 92dvh;
+  overflow: auto;
+  touch-action: pan-y;
+  padding: 34px 38px;
+  border: 1px solid #c7b18273;
+  background: linear-gradient(145deg, #17232bed, #09131dee);
+  border-radius: 18px;
+}
+.paper h2 {
+  margin: 0.15em 0 0.42em;
+  font-size: 42px;
+  line-height: 1.15;
+}
+.paper dl {
+  display: grid;
+  grid-template-columns: 1fr 2.4fr;
+  gap: 13px;
+  margin: 23px 0;
+  font-size: 14px;
+}
+dt {
+  color: #f5d399;
+}
+dd {
+  margin: 0;
+}
+.paper .main {
+  width: 100%;
+  font-size: 16px;
+  min-height: 49px;
+}
+#exit {
+  align-content: center;
+  text-align: center;
+  background: #07101bd9;
+}
+#exit h2 {
+  font:
+    normal clamp(32px, 3.6vw, 65px)/1.13 CG,
+    serif;
+}
+#exit .eyebrow {
+  justify-content: center;
+}
+#play {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+}
+#aim {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 4px;
+  background: #fff8dfb8;
+  box-shadow: 0 1px 4px #000;
+  border-radius: 50%;
+}
+#hover,
+#beside,
+#tip,
+#name,
+#speech {
+  position: absolute;
+  pointer-events: none;
+  text-shadow:
+    0 2px 6px #000,
+    0 1px 22px #000;
+}
+#tip,
+#speech {
+  bottom: 6.2%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(90%, 900px);
+  text-align: center;
+  line-height: 1.35;
+}
+#speech {
+  font-size: clamp(17px, 1.55vw, 31px);
+  padding: 11px 22px;
+  background: #04101abb;
+  border-radius: 12px;
+  backdrop-filter: blur(5px);
+}
+#tip {
+  font-size: clamp(13px, 1.04vw, 18px);
+  bottom: auto;
+  top: 5%;
+  color: #fff3d4;
+  background: #07121d99;
+  padding: 9px 17px;
+  border-radius: 27px;
+}
+#hover,
+#beside,
+#name {
+  font-size: 14px;
+  max-width: 256px;
+  background: #07121adc;
+  backdrop-filter: blur(5px);
+  border: 1px solid #fff3cc3b;
+  border-radius: 12px;
+  padding: 7px 13px;
+}
+#beside {
+  font:
+    italic 22px/1.13 CG,
+    serif;
+  max-width: min(246px, 25vw);
+}
+#name {
+  background: transparent;
+  backdrop-filter: none;
+  border: 0;
+  color: var(--glint);
+  padding: 0;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+#tools,
+#links,
+#again {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#links {
+  margin: 16px 0;
+}
+#tools {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  width: 96%;
+  transform: translateX(-50%);
+}
+#tools button,
+#links button,
+#again button,
+#inspect button {
+  pointer-events: auto;
+  background: #06151bd6;
+  backdrop-filter: blur(10px);
+  padding: 10px 19px;
+  font-size: 14px;
+  color: #ffdc9c;
+  border: 1px solid #e6cf984d;
+  border-radius: 28px;
+}
+#tools button:hover,
+#links button:hover,
+#again button:hover {
+  background: #264044;
+}
+#play:has(#tools button) #speech {
+  bottom: 13%;
+}
+#play #aim {
+  transition: opacity 0.55s;
+}
+body.away #aim,
+body.away nav:not(:hover) {
+  opacity: 0.14;
+}
+body.away #tools:has(#return:only-child):not(:hover) {
+  opacity: 0.15;
+}
+#tools {
+  transition: opacity 1s;
+}
+nav {
+  transition: opacity 0.52s;
+}
+#stick {
+  display: none;
+}
+@media (pointer: coarse) {
+  #stick {
+    display: block;
+    position: absolute;
+    pointer-events: auto;
+    left: 5vw;
+    bottom: 17vh;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #c9e6ff12;
+    border: 1px solid #fffd;
+  }
+  #stick b {
+    display: block;
+    background: #fffd;
+    border-radius: 50%;
+    width: 31px;
+    height: 31px;
+    margin: auto;
+  }
+}
+@media (orientation: portrait) {
+  #intro {
+    background: linear-gradient(0deg, #020912ed 0%, #04101b94 38%, transparent 75%);
+  }
+  .title {
+    top: auto;
+    bottom: 11%;
+    transform: none;
+  }
+  h1 {
+    font-size: min(12vw, 7.6vh);
+    margin: 0.32em 0 0.61em;
+  }
+  #phones {
+    bottom: 4%;
+  }
+  nav {
+    top: 14px;
+    right: 13px;
+  }
+  nav button {
+    width: 37px;
+    height: 37px;
+  }
+  #beside,
+  #name {
+    display: none;
+  }
+  #tip {
+    top: 10%;
+    max-width: 86vw;
+    font-size: 13px;
+  }
+  #speech {
+    font-size: 16px;
+  }
+  .paper {
+    padding: 21px 24px;
+  }
+  .paper h2 {
+    font-size: 33px;
+  }
+  .paper dl {
+    gap: 9px;
+  }
+  #play:has(#tools button) #speech {
+    bottom: 19%;
+  }
+  #tools button {
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+}
+@media (max-height: 540px) {
+  #phones {
+    display: none;
+  }
+  #tip {
+    font-size: 12px;
+    max-width: 56%;
+  }
+  #play:has(#tools button) #speech {
+    bottom: 21%;
+  }
+  #speech {
+    font-size: 15px;
+  }
+  .title {
+    top: 52%;
+  }
+  #beside {
+    display: none;
+  }
+}
+
+.made-ardor{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(7px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:.28em;padding:4px 8px;line-height:1!important;letter-spacing:.012em!important;border-radius:6px;border:1px solid #fff2;background:#10131a99;color:#e3e1d8d6!important;font:normal 11px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;text-decoration:none!important;pointer-events:auto!important;touch-action:manipulation;z-index:2147483645;backdrop-filter:blur(8px);transition:background .2s,color .2s;white-space:nowrap}
+.made-ardor strong{color:inherit;font:inherit;font-weight:600;letter-spacing:.015em}
+.made-ardor:hover,.made-ardor:focus-visible{color:white!important;background:#222839}
+@media(max-width:650px),(max-height:550px){.made-ardor{font-size:10px!important;right:max(6px,env(safe-area-inset-right));bottom:max(4px,env(safe-area-inset-bottom));padding:3px 6px}}
+a.collection-home {position:fixed;top:max(14px,env(safe-area-inset-top));left:max(19px,env(safe-area-inset-left));z-index:102;pointer-events:auto;font:500 13px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.015em;text-decoration:none;color:#fff4dc;display:flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid #fff3;border-radius:20px;background:#13182188;backdrop-filter:blur(8px);transition:background .15s}
+a.collection-home:hover,a.collection-home:focus-visible {background:#151928}
+a.collection-home svg {width:14px;height:12px;fill:none;stroke:currentColor;stroke-width:1.55}
+@media (max-height:590px) and (orientation:landscape){a.collection-home{right:12px;top:7px;left:auto;font-size:11px}}
+@media (max-height:480px) and (orientation:landscape){#follow{bottom:27px!important}#action{bottom:76px}}
+</style>
+<meta name="theme-color" content="#10141e"><link rel="icon" href="../mark.svg" type="image/svg+xml"></head>
+<body>
+<canvas id="canvas" aria-label="Eira’s Workshop"></canvas>
+<div id="film"></div>
+<div id="intro"><a class="collection-home" href="../#games"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M7 1L2 6l5 5M2 6h13"/></svg>All games</a>
+ <div class="title">
+  <div class="eyebrow"><svg viewBox="0 0 57 20" fill="none" stroke="currentColor"><path d="M1 10h7m3-2v4m4-8v12m4-10v8m4-12v16m4-12v8m4-10v12m4-8v4m4-5v6m4-4v2m3-1h10"/></svg>Eira’s Workshop</div>
+  <h1>Within Earshot<br><em>of the Sea</em></h1>
+  <div id="actions"><button id="long" class="main"><i data-icon="enter"></i>Come in<span>12 min</span></button>
+   <button id="short">A short evening<span>3 min</span></button></div>
+  <div id="loading">Turning on the lights…</div>
+ </div>
+ <div id="phones"><i data-icon="phones"></i> Best with headphones</div>
+</div>
+<nav id="nav" hidden>
+<button id="sound" data-icon="sound" title="Sound"></button>
+<button id="large" data-icon="large" title="Full screen"></button>
+<button id="help" data-icon="pause" title="Pause and controls"></button>
+</nav>
+<div id="play" hidden>
+ <div id="tip" hidden></div>
+ <div id="hover" hidden></div>
+ <div id="aim"></div>
+ <div id="name" hidden>Eira</div>
+ <div id="speech" aria-live="polite" hidden></div>
+ <div id="beside" hidden></div>
+ <div id="tools"></div>
+ <button id="stick" aria-label="Walk"><b></b></button>
+ <div id="inspect" hidden></div>
+</div>
+<div id="pause" hidden><a class="collection-home" href="../#games"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M7 1L2 6l5 5M2 6h13"/></svg>All games</a>
+ <div class="paper">
+ <div class="eyebrow">Eira’s Workshop</div><h2>Within Earshot of the Sea</h2>
+ <p>Spend an evening with Eira. Help her record the last train, or just sit and listen.</p>
+ <dl><dt>Move</dt><dd>WASD or tap the floor</dd>
+ <dt>Look around</dt><dd>Drag an empty area or use the arrow keys</dd>
+ <dt>Pick up</dt><dd>Tap the object or aim the dot and press E</dd>
+ <dt>Adjust</dt><dd>Drag the shutter, horn, wheel or lever. Tapping works too.</dd>
+ <dt>Shortcuts</dt><dd>F for phonograph, R for needle, C for chair, Q for Eira</dd>
+ <dt>Wait</dt><dd>Sit down and press Space to bring the train closer</dd></dl>
+ <div id="links"></div>
+ <button class="main" id="resume">Return</button>
+ </div>
+</div>
+<div id="exit" hidden><div class="eyebrow">Eira</div><h2>Good night.<br>There’s water on the bottom step.</h2><div id="again"></div></div>
+<div id="black"></div>
+<script type="text/plain" id="licenses"># Asset and library licenses
+
+## Three.js
+
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+## Armchair
+
+Modern Arm Chair 01, Vibrant Nordic / Poly Haven. CC0-1.0.
+https://polyhaven.com/a/modern_arm_chair_01
+
+Upholstery: Rough Linen, Rico Cilliers / colormass / Poly Haven. CC0-1.0.
+https://polyhaven.com/a/rough_linen
+
+License: https://polyhaven.com/license
+
+The downloaded chair was normalized to a floor at zero, reupholstered with the CC0 linen material and fitted locally to Eira.
+
+## Eira
+
+User-approved Hunyuan character, user-downloaded AFK and Meshy motion sources, and private Mixamo study. Source downloads remain in the local animation laboratory. This application does not publish an animation asset pack.
+
+## Hands in 0.11.2
+
+Rain Rig (CC) Blender Foundation | studio.blender.org
+https://studio.blender.org/characters/rain/v3/
+Creative Commons Attribution 4.0: https://creativecommons.org/licenses/by/4.0/
+
+Hands extracted from Rain v3.3, resized and recoloured, attached to Eira with their anatomical topology and deformation weights. Forearms continue under Eira's original cuffs. The original character appearance and body animation data are retained. The source archive and preparation tools are preserved in the local `eira-film-pencil` project.
+
+## Additional movements in 0.9
+
+Arm Stretching, Looking Around (Idle Stand Looking Around), Sitting Laughing:
+Adobe Mixamo, downloaded through the authenticated official website on 2026-12-10.
+Only retargeted movement is embedded in Eira; no default Mixamo character is included.
+Official usage guidance: https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html
+The service permits royalty-free use in personal and commercial projects.
+
+Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</script><a class="made-ardor" href="https://ardor.cloud" target="_blank" rel="noopener noreferrer">made with <strong>ardor.cloud</strong></a><script src="../media/eira-53ec2310f6.js" defer></script><script src="../media/studio-9b52e358a8.js" defer></script><script src="./game.js" defer></script></body></html>
