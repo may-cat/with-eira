@@ -152,3 +152,45 @@ h2{font-size:clamp(23px,3.3vw,30px)}.headliners .kind{font-size:clamp(11.5px,1.5
   .games h2{font-size:19px;margin:2px 0 6px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* The long game is separate from the quick adventures. */
+.long-play{margin-top:clamp(16px,1.5vw,26px)}
+.city{--paper:#132532;--accent:#8af1e0;flex-direction:row;background:linear-gradient(112deg,#183240,#141e2e);border-color:#8af1e34d;min-height:180px}
+.city .still{width:37%;min-height:185px}
+.city .still img{position:absolute;object-position:55% 52%}
+.city .still:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 58%,#18303e 100%)}
+.city .kind{font-size:clamp(14px,1.12vw,18px)}
+.city h2{font-size:clamp(29px,2.38vw,46px);text-wrap:balance}
+.city .details{justify-content:center;gap:8px;padding:26px 26px 26px 9px}
+.city h2,.city p{margin:0}
+.city p{font-size:clamp(14px,1.1vw,17px)}
+.city .meta{gap:20px;justify-content:flex-start;flex-wrap:wrap;margin-top:8px}
+.city .duration{font-size:clamp(15px,1.2vw,19px);color:var(--cream)}
+.city .duration svg{width:19px;height:19px}
+.city .save{color:#abd2de;font-size:13px;font-weight:600}
+.house{--paper:#141f26;--accent:#a6e6ff}
+:lang(ru) h1{font-size:clamp(28px,3.55vw,59px)}
+:lang(ru) .headliners h2{font-size:clamp(26px,2.45vw,45px);text-wrap:balance}
+@media(max-width:930px){
+ .long-play{margin-top:12px}
+ .city .details{padding:18px 14px;gap:7px}
+ .city .meta{gap:10px}
+ .city .save{font-size:12px}
+}
+@media(max-width:720px){
+ :lang(ru) h1{font-size:clamp(22px,6.35vw,37px)}
+ :lang(ru) .headliners h2{font-size:clamp(22px,5.98vw,36px);max-width:86%}
+ :lang(ru) .headliners .kind{font-size:clamp(11px,3.26vw,16px)}
+ .city{min-height:0}
+ .city .still{width:31%;min-height:125px}
+ .city h2{font-size:clamp(21px,5.7vw,32px)}
+ .city p{display:none}
+ .city .details{padding:14px 12px}
+ .city .kind{font-size:13px}
+ .city .save{display:none}
+ .city .meta{justify-content:space-between;margin-top:4px;gap:5px}
+ .city .duration{font-size:14px;gap:5px}
+ .city .duration svg{width:15px;height:15px}
+ .city .play{font-size:12px;padding:6px 11px;gap:4px}
+}
+@media(max-width:360px){.city .details{padding:10px}.city .play{padding:5px 9px}.city .duration{font-size:13px}}
